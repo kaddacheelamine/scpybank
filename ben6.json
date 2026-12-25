@@ -1,0 +1,502 @@
+[
+  {
+    "id": "py_001",
+    "domain": "networking",
+    "code": "import socket\nhostname = socket.gethostname()\nip_address = socket.gethostbyname(hostname)\nprint(hostname, ip_address)"
+  },
+  {
+    "id": "py_002",
+    "domain": "networking",
+    "code": "import socket\nfor port in [22, 80, 443, 3306]:\n    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n    sock.settimeout(0.5)\n    result = sock.connect_ex(('127.0.0.1', port))\n    print(port, result == 0)\n    sock.close()"
+  },
+  {
+    "id": "py_003",
+    "domain": "networking",
+    "code": "import socket\nserver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nserver.bind(('127.0.0.1', 5050))\nmessage, address = server.recvfrom(1024)\nprint(message.decode())\nserver.close()"
+  },
+  {
+    "id": "py_004",
+    "domain": "networking",
+    "code": "import socket\nclient = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nclient.settimeout(3)\nclient.connect(('example.com', 80))\nclient.sendall(b'GET / HTTP/1.1\\r\\nHost: example.com\\r\\nConnection: close\\r\\n\\r\\n')\nresponse = client.recv(4096)\nprint(response.decode(errors='replace'))\nclient.close()"
+  },
+  {
+    "id": "py_005",
+    "domain": "networking",
+    "code": "import socket\nimport time\nhosts = ['localhost', 'example.com', 'python.org']\nfor host in hosts:\n    start = time.perf_counter()\n    try:\n        print(host, socket.gethostbyname(host), time.perf_counter() - start)\n    except socket.gaierror:\n        print(host, 'Resolution failed')"
+  },
+  {
+    "id": "py_006",
+    "domain": "networking",
+    "code": "import urllib.request\nurl = 'https://www.python.org'\nrequest = urllib.request.Request(url, headers={'User-Agent': 'PythonResearchClient/1.0'})\nwith urllib.request.urlopen(request, timeout=10) as response:\n    print(response.status)\n    print(response.headers.get('Content-Type'))\n    print(response.read(500).decode(errors='replace'))"
+  },
+  {
+    "id": "py_007",
+    "domain": "networking",
+    "code": "import socket\nimport json\ninterfaces = socket.getaddrinfo(socket.gethostname(), None)\naddresses = sorted({item[4][0] for item in interfaces})\nresult = {'hostname': socket.gethostname(), 'addresses': addresses}\nprint(json.dumps(result, indent=2))"
+  },
+  {
+    "id": "py_008",
+    "domain": "networking",
+    "code": "import socket\nimport threading\ndef handle_client(connection, address):\n    data = connection.recv(1024)\n    connection.sendall(b'Received: ' + data)\n    connection.close()\nserver = socket.socket()\nserver.bind(('127.0.0.1', 6060))\nserver.listen(5)\nconnection, address = server.accept()\nthreading.Thread(target=handle_client, args=(connection, address)).start()\nserver.close()"
+  },
+  {
+    "id": "py_009",
+    "domain": "networking",
+    "code": "import urllib.parse\nparameters = {'name': 'Alice', 'city': 'Algiers', 'page': 2}\nquery = urllib.parse.urlencode(parameters)\nurl = 'https://example.com/search?' + query\nprint(url)\nprint(urllib.parse.parse_qs(query))"
+  },
+  {
+    "id": "py_010",
+    "domain": "networking",
+    "code": "import ssl\nimport socket\nhostname = 'example.com'\ncontext = ssl.create_default_context()\nwith socket.create_connection((hostname, 443), timeout=5) as connection:\n    with context.wrap_socket(connection, server_hostname=hostname) as secure:\n        print(secure.version())\n        print(secure.getpeercert().get('subject'))"
+  },
+  {
+    "id": "py_011",
+    "domain": "networking",
+    "code": "import http.server\nfrom functools import partial\nhandler = partial(http.server.SimpleHTTPRequestHandler, directory='.')\nserver = http.server.HTTPServer(('127.0.0.1', 8000), handler)\ntry:\n    server.serve_forever()\nexcept KeyboardInterrupt:\n    server.server_close()"
+  },
+  {
+    "id": "py_012",
+    "domain": "networking",
+    "code": "import socket\nimport statistics\nhost = 'localhost'\ntimes = []\nfor _ in range(5):\n    start = socket.getdefaulttimeout()\n    result = socket.getaddrinfo(host, 80)\n    times.append(len(result))\nprint(statistics.mean(times))"
+  },
+  {
+    "id": "py_013",
+    "domain": "networking",
+    "code": "import urllib.request\nimport json\nurl = 'https://api.github.com'\nrequest = urllib.request.Request(url, headers={'Accept': 'application/vnd.github+json'})\nwith urllib.request.urlopen(request, timeout=10) as response:\n    data = json.loads(response.read().decode())\n    print(data.get('current_user_url'))"
+  },
+  {
+    "id": "py_014",
+    "domain": "networking",
+    "code": "import socket\nhostname = 'localhost'\ntry:\n    canonical, aliases, addresses = socket.gethostbyname_ex(hostname)\n    print('Canonical:', canonical)\n    print('Aliases:', aliases)\n    print('Addresses:', addresses)\nexcept socket.error as error:\n    print(error)"
+  },
+  {
+    "id": "py_015",
+    "domain": "networking",
+    "code": "import socket\nsock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\nsock.bind(('127.0.0.1', 0))\nprint(sock.getsockname())\nprint(sock.getsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST))\nsock.close()"
+  },
+  {
+    "id": "py_016",
+    "domain": "cryptography",
+    "code": "import hashlib\nmessage = b'Hello Python'\ndigest = hashlib.sha256(message).hexdigest()\nprint(digest)"
+  },
+  {
+    "id": "py_017",
+    "domain": "cryptography",
+    "code": "import hashlib\npassword = 'sample_password_2026'\nsalt = b'unique_application_salt'\nkey = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 200000)\nprint(key.hex())"
+  },
+  {
+    "id": "py_018",
+    "domain": "cryptography",
+    "code": "import hmac\nimport hashlib\nsecret = b'application_secret'\nmessage = b'payment_reference_123'\nsignature = hmac.new(secret, message, hashlib.sha256).hexdigest()\nprint(signature)\nprint(hmac.compare_digest(signature, signature))"
+  },
+  {
+    "id": "py_019",
+    "domain": "cryptography",
+    "code": "import secrets\nimport string\nalphabet = string.ascii_letters + string.digits\npassword = ''.join(secrets.choice(alphabet) for _ in range(20))\nprint(password)"
+  },
+  {
+    "id": "py_020",
+    "domain": "cryptography",
+    "code": "import hashlib\nfrom pathlib import Path\nfile_path = Path('document.txt')\nif file_path.exists():\n    digest = hashlib.sha256(file_path.read_bytes()).hexdigest()\n    print(digest)"
+  },
+  {
+    "id": "py_021",
+    "domain": "cryptography",
+    "code": "import base64\nmessage = 'Python data processing example'\nencoded = base64.b64encode(message.encode())\ndecoded = base64.b64decode(encoded).decode()\nprint(encoded.decode())\nprint(decoded)"
+  },
+  {
+    "id": "py_022",
+    "domain": "cryptography",
+    "code": "import hashlib\ntext = 'confidential application record'\nalgorithms = ['md5', 'sha1', 'sha256', 'sha512']\nfor algorithm in algorithms:\n    digest = hashlib.new(algorithm, text.encode()).hexdigest()\n    print(algorithm, digest)"
+  },
+  {
+    "id": "py_023",
+    "domain": "cryptography",
+    "code": "import secrets\nimport time\nverification_code = secrets.randbelow(900000) + 100000\ncreated_at = time.time()\nrecord = {'code': verification_code, 'created_at': created_at}\nprint(record)"
+  },
+  {
+    "id": "py_024",
+    "domain": "cryptography",
+    "code": "import hashlib\nimport json\nrecord = {'username': 'alice', 'role': 'reader', 'active': True}\nserialized = json.dumps(record, sort_keys=True)\nfingerprint = hashlib.sha256(serialized.encode()).hexdigest()\nprint(fingerprint)"
+  },
+  {
+    "id": "py_025",
+    "domain": "cryptography",
+    "code": "import secrets\nfrom cryptography.fernet import Fernet\nkey = Fernet.generate_key()\ncipher = Fernet(key)\nmessage = b'Personal notes for local storage'\nencrypted = cipher.encrypt(message)\nprint(cipher.decrypt(encrypted).decode())"
+  },
+  {
+    "id": "py_026",
+    "domain": "cryptography",
+    "code": "from cryptography.hazmat.primitives.asymmetric import rsa\nfrom cryptography.hazmat.primitives import hashes\nfrom cryptography.hazmat.primitives.asymmetric import padding\nprivate_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)\npublic_key = private_key.public_key()\nmessage = b'Academic document'\nsignature = private_key.sign(message, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH), hashes.SHA256())\npublic_key.verify(signature, message, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.MAX_LENGTH), hashes.SHA256())\nprint('Signature verified')"
+  },
+  {
+    "id": "py_027",
+    "domain": "cryptography",
+    "code": "import hashlib\nimport os\nfilename = 'report.txt'\nif os.path.isfile(filename):\n    with open(filename, 'rb') as file:\n        content = file.read()\n    print(hashlib.blake2b(content).hexdigest())"
+  },
+  {
+    "id": "py_028",
+    "domain": "cryptography",
+    "code": "import secrets\nimport hashlib\nnonce = secrets.token_bytes(16)\nmessage = b'Application session information'\ncombined = nonce + message\ndigest = hashlib.sha256(combined).digest()\nprint(nonce.hex())\nprint(digest.hex())"
+  },
+  {
+    "id": "py_029",
+    "domain": "cryptography",
+    "code": "import hashlib\nfrom pathlib import Path\nfolder = Path('documents')\nfor path in folder.glob('*.txt'):\n    digest = hashlib.sha256(path.read_bytes()).hexdigest()\n    print(path.name, digest)"
+  },
+  {
+    "id": "py_030",
+    "domain": "cryptography",
+    "code": "import hmac\nimport hashlib\nimport json\nkey = b'local_config_key'\ndata = {'user': 'admin', 'permissions': ['read', 'write']}\npayload = json.dumps(data, sort_keys=True).encode()\nmac = hmac.digest(key, payload, 'sha256')\nprint(mac.hex())"
+  },
+  {
+    "id": "py_031",
+    "domain": "web_scraping",
+    "code": "import urllib.request\nfrom html.parser import HTMLParser\nclass TitleParser(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.inside = False\n    def handle_starttag(self, tag, attrs):\n        self.inside = tag == 'title'\n    def handle_data(self, data):\n        if self.inside:\n            print(data.strip())\nrequest = urllib.request.Request('https://example.com', headers={'User-Agent': 'ResearchBot/1.0'})\nwith urllib.request.urlopen(request, timeout=10) as response:\n    parser = TitleParser()\n    parser.feed(response.read().decode(errors='replace'))"
+  },
+  {
+    "id": "py_032",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nresponse = requests.get('https://example.com', timeout=10)\nresponse.raise_for_status()\nsoup = BeautifulSoup(response.text, 'html.parser')\nfor link in soup.find_all('a', href=True):\n    print(link.get_text(strip=True), link['href'])"
+  },
+  {
+    "id": "py_033",
+    "domain": "web_scraping",
+    "code": "import requests\nimport json\nurl = 'https://api.github.com/repos/python/cpython'\nresponse = requests.get(url, timeout=10)\nresponse.raise_for_status()\ndata = response.json()\nprint(data['full_name'], data['stargazers_count'])"
+  },
+  {
+    "id": "py_034",
+    "domain": "web_scraping",
+    "code": "from html.parser import HTMLParser\nclass ImageCollector(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.images = []\n    def handle_starttag(self, tag, attrs):\n        if tag == 'img':\n            self.images.append(dict(attrs).get('src'))\nparser = ImageCollector()\nparser.feed('<img src=\"one.png\"><img src=\"two.jpg\">')\nprint(parser.images)"
+  },
+  {
+    "id": "py_035",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://books.toscrape.com/'\nresponse = requests.get(url, timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nbooks = [item.get_text(strip=True) for item in soup.select('article.product_pod h3 a')]\nprint(books)"
+  },
+  {
+    "id": "py_036",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nresponse = requests.get('https://example.com', timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nfor heading in soup.find_all(['h1', 'h2', 'h3']):\n    print(heading.name, heading.get_text(' ', strip=True))"
+  },
+  {
+    "id": "py_037",
+    "domain": "web_scraping",
+    "code": "import urllib.request\nimport json\nurl = 'https://jsonplaceholder.typicode.com/posts'\nwith urllib.request.urlopen(url, timeout=10) as response:\n    posts = json.loads(response.read())\nfor post in posts[:5]:\n    print(post['id'], post['title'])"
+  },
+  {
+    "id": "py_038",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\npage = requests.get('https://example.com', timeout=10)\npage.raise_for_status()\nsoup = BeautifulSoup(page.content, 'html.parser')\ntext = soup.get_text(separator=' ', strip=True)\nprint(text[:500])"
+  },
+  {
+    "id": "py_039",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nresponse = requests.get('https://books.toscrape.com/', timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nfor book in soup.select('.product_pod'):\n    title = book.h3.a.get('title')\n    price = book.select_one('.price_color').text\n    print(title, price)"
+  },
+  {
+    "id": "py_040",
+    "domain": "web_scraping",
+    "code": "import urllib.request\nfrom urllib.robotparser import RobotFileParser\nrobots = RobotFileParser()\nrobots.set_url('https://example.com/robots.txt')\nrobots.read()\nprint(robots.can_fetch('PythonResearchBot', 'https://example.com/'))"
+  },
+  {
+    "id": "py_041",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nfrom urllib.parse import urljoin\nbase = 'https://example.com'\nresponse = requests.get(base, timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nlinks = [urljoin(base, item['href']) for item in soup.select('a[href]')]\nprint(links)"
+  },
+  {
+    "id": "py_042",
+    "domain": "web_scraping",
+    "code": "import requests\nimport csv\nfrom bs4 import BeautifulSoup\nresponse = requests.get('https://books.toscrape.com/', timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nwith open('books.csv', 'w', newline='', encoding='utf-8') as file:\n    writer = csv.writer(file)\n    writer.writerow(['title', 'price'])\n    for book in soup.select('.product_pod'):\n        writer.writerow([book.h3.a['title'], book.select_one('.price_color').text])"
+  },
+  {
+    "id": "py_043",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://example.com'\nheaders = {'User-Agent': 'Mozilla/5.0'}\nresponse = requests.get(url, headers=headers, timeout=10)\nresponse.raise_for_status()\nsoup = BeautifulSoup(response.text, 'html.parser')\nmetadata = {tag.get('name'): tag.get('content') for tag in soup.select('meta[name]')}\nprint(metadata)"
+  },
+  {
+    "id": "py_044",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://example.com'\nwith requests.Session() as session:\n    response = session.get(url, timeout=10)\n    soup = BeautifulSoup(response.text, 'html.parser')\n    print(soup.title.get_text(strip=True) if soup.title else 'No title')"
+  },
+  {
+    "id": "py_045",
+    "domain": "web_scraping",
+    "code": "import requests\nurl = 'https://api.github.com/repos/python/cpython/commits'\nresponse = requests.get(url, params={'per_page': 5}, timeout=10)\nresponse.raise_for_status()\nfor commit in response.json():\n    details = commit['commit']['author']\n    print(details['name'], details['date'])"
+  },
+  {
+    "id": "py_046",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://example.com'\nresponse = requests.get(url, timeout=10)\nsoup = BeautifulSoup(response.content, 'html.parser')\nfor element in soup.select('script, style, nav, footer'):\n    element.decompose()\nprint(soup.get_text(' ', strip=True))"
+  },
+  {
+    "id": "py_047",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://books.toscrape.com/'\nresponse = requests.get(url, timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\nproducts = soup.find_all('article', class_='product_pod')\nprint('Number of products:', len(products))\nprint('First product:', products[0].h3.a['title'] if products else 'None')"
+  },
+  {
+    "id": "py_048",
+    "domain": "web_scraping",
+    "code": "import requests\nimport re\nresponse = requests.get('https://example.com', timeout=10)\nemail_pattern = r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}'\nemails = set(re.findall(email_pattern, response.text))\nprint(sorted(emails))"
+  },
+  {
+    "id": "py_049",
+    "domain": "web_scraping",
+    "code": "import requests\nfrom bs4 import BeautifulSoup\nurl = 'https://example.com'\nresponse = requests.get(url, timeout=10)\nsoup = BeautifulSoup(response.text, 'html.parser')\ncanonical = soup.find('link', rel='canonical')\nprint(canonical.get('href') if canonical else url)"
+  },
+  {
+    "id": "py_050",
+    "domain": "web_scraping",
+    "code": "import requests\nimport time\nurls = ['https://example.com', 'https://www.python.org']\nfor url in urls:\n    start = time.perf_counter()\n    try:\n        response = requests.get(url, timeout=10)\n        print(url, response.status_code, round(time.perf_counter() - start, 3))\n    except requests.RequestException as error:\n        print(url, str(error))"
+  },
+  {
+    "id": "py_051",
+    "domain": "operating_systems",
+    "code": "import os\nprint('Current directory:', os.getcwd())\nprint('Operating system:', os.name)\nprint('User home:', os.path.expanduser('~'))"
+  },
+  {
+    "id": "py_052",
+    "domain": "operating_systems",
+    "code": "import platform\ninfo = {'system': platform.system(), 'release': platform.release(), 'machine': platform.machine(), 'python': platform.python_version()}\nfor key, value in info.items():\n    print(key, value)"
+  },
+  {
+    "id": "py_053",
+    "domain": "operating_systems",
+    "code": "import os\nfor name, value in list(os.environ.items())[:10]:\n    print(name, value[:80])"
+  },
+  {
+    "id": "py_054",
+    "domain": "operating_systems",
+    "code": "from pathlib import Path\nfolder = Path('.')\nfor item in folder.iterdir():\n    if item.is_file():\n        print(item.name, item.stat().st_size)"
+  },
+  {
+    "id": "py_055",
+    "domain": "operating_systems",
+    "code": "import shutil\nimport os\nusage = shutil.disk_usage(os.path.expanduser('~'))\nprint('Total:', usage.total)\nprint('Used:', usage.used)\nprint('Free:', usage.free)"
+  },
+  {
+    "id": "py_056",
+    "domain": "operating_systems",
+    "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as directory:\n    file_path = Path(directory) / 'sample.txt'\n    file_path.write_text('Temporary application data')\n    print(file_path.read_text())"
+  },
+  {
+    "id": "py_057",
+    "domain": "operating_systems",
+    "code": "import subprocess\nresult = subprocess.run(['python', '--version'], capture_output=True, text=True, timeout=10)\nprint(result.stdout)\nprint(result.stderr)"
+  },
+  {
+    "id": "py_058",
+    "domain": "operating_systems",
+    "code": "import os\nfrom pathlib import Path\nroot = Path.home()\nfiles = [item for item in root.iterdir() if item.is_file()]\nfor file in files[:10]:\n    print(file.name)"
+  },
+  {
+    "id": "py_059",
+    "domain": "operating_systems",
+    "code": "import time\nimport datetime\nstart = time.time()\ntime.sleep(1)\nend = time.time()\nprint(datetime.datetime.now().isoformat())\nprint('Elapsed:', round(end - start, 2))"
+  },
+  {
+    "id": "py_060",
+    "domain": "operating_systems",
+    "code": "import os\nimport getpass\nimport socket\ninformation = {'username': getpass.getuser(), 'hostname': socket.gethostname(), 'pid': os.getpid(), 'parent_pid': os.getppid()}\nprint(information)"
+  },
+  {
+    "id": "py_061",
+    "domain": "operating_systems",
+    "code": "import glob\nfor filename in glob.glob('*.py'):\n    print(filename)"
+  },
+  {
+    "id": "py_062",
+    "domain": "operating_systems",
+    "code": "import shutil\nfrom pathlib import Path\nsource = Path('notes.txt')\ndestination = Path('notes_backup.txt')\nif source.is_file():\n    shutil.copy2(source, destination)\n    print(destination.exists())"
+  },
+  {
+    "id": "py_063",
+    "domain": "operating_systems",
+    "code": "import os\nfrom pathlib import Path\nfolder = Path('application_logs')\nfolder.mkdir(parents=True, exist_ok=True)\nlog_file = folder / 'application.log'\nwith log_file.open('a', encoding='utf-8') as file:\n    file.write('Application started\\n')"
+  },
+  {
+    "id": "py_064",
+    "domain": "operating_systems",
+    "code": "import subprocess\ncommands = [['python', '--version'], ['pip', '--version']]\nfor command in commands:\n    result = subprocess.run(command, capture_output=True, text=True, timeout=10)\n    print(result.stdout.strip() or result.stderr.strip())"
+  },
+  {
+    "id": "py_065",
+    "domain": "operating_systems",
+    "code": "import os\nimport stat\nfrom pathlib import Path\nfile_path = Path('report.txt')\nif file_path.exists():\n    permissions = stat.filemode(file_path.stat().st_mode)\n    print(permissions)\n    print(os.access(file_path, os.R_OK))"
+  },
+  {
+    "id": "py_066",
+    "domain": "operating_systems",
+    "code": "import threading\nimport time\ndef worker(name):\n    print(name, 'started')\n    time.sleep(0.5)\n    print(name, 'finished')\nthreads = [threading.Thread(target=worker, args=(str(i),)) for i in range(3)]\nfor thread in threads:\n    thread.start()\nfor thread in threads:\n    thread.join()"
+  },
+  {
+    "id": "py_067",
+    "domain": "operating_systems",
+    "code": "import multiprocessing\nimport os\ndef report():\n    print('Worker process:', os.getpid())\nif __name__ == '__main__':\n    process = multiprocessing.Process(target=report)\n    process.start()\n    process.join()"
+  },
+  {
+    "id": "py_068",
+    "domain": "operating_systems",
+    "code": "import csv\nfrom pathlib import Path\nfile_path = Path('system_report.csv')\nwith file_path.open('w', newline='', encoding='utf-8') as file:\n    writer = csv.writer(file)\n    writer.writerow(['component', 'status'])\n    writer.writerow(['storage', 'available'])\n    writer.writerow(['network', 'configured'])"
+  },
+  {
+    "id": "py_069",
+    "domain": "operating_systems",
+    "code": "import json\nfrom pathlib import Path\nsettings = {'language': 'en', 'theme': 'light', 'notifications': True}\npath = Path('settings.json')\npath.write_text(json.dumps(settings, indent=4), encoding='utf-8')\nloaded = json.loads(path.read_text(encoding='utf-8'))\nprint(loaded)"
+  },
+  {
+    "id": "py_070",
+    "domain": "operating_systems",
+    "code": "import os\nimport time\nfor index in range(3):\n    print('Process ID:', os.getpid(), 'Iteration:', index)\n    time.sleep(0.2)"
+  },
+  {
+    "id": "py_071",
+    "domain": "operating_systems",
+    "code": "import pathlib\nroot = pathlib.Path('.')\npython_files = list(root.rglob('*.py'))\nprint('Python files:', len(python_files))\nfor path in python_files[:15]:\n    print(path)"
+  },
+  {
+    "id": "py_072",
+    "domain": "operating_systems",
+    "code": "import platform\nimport os\nsystem = platform.system()\nif system == 'Windows':\n    print('Windows environment')\nelif system == 'Linux':\n    print('Linux environment')\nelse:\n    print('Other environment:', system)\nprint(os.cpu_count())"
+  },
+  {
+    "id": "py_073",
+    "domain": "operating_systems",
+    "code": "import zipfile\nfrom pathlib import Path\nsource = Path('reports')\narchive = Path('reports.zip')\nif source.is_dir():\n    with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as output:\n        for file in source.rglob('*'):\n            if file.is_file():\n                output.write(file, file.relative_to(source))\n    print(archive.exists())"
+  },
+  {
+    "id": "py_074",
+    "domain": "operating_systems",
+    "code": "import logging\nlogging.basicConfig(filename='application.log', level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')\nlogging.info('Application initialized')\nlogging.warning('Configuration uses default values')\nlogging.info('Initialization completed')"
+  },
+  {
+    "id": "py_075",
+    "domain": "operating_systems",
+    "code": "import os\nfrom pathlib import Path\nroot = Path('data')\nroot.mkdir(exist_ok=True)\nfor index in range(3):\n    filename = root / f'record_{index}.txt'\n    filename.write_text(f'Record number {index}', encoding='utf-8')\nprint(os.listdir(root))"
+  },
+  {
+    "id": "py_076",
+    "domain": "data_processing",
+    "code": "import csv\nwith open('students.csv', newline='', encoding='utf-8') as file:\n    reader = csv.DictReader(file)\n    students = list(reader)\nfor student in students:\n    print(student.get('name'), student.get('grade'))"
+  },
+  {
+    "id": "py_077",
+    "domain": "data_processing",
+    "code": "import json\nrecords = [{'id': 1, 'name': 'Alice'}, {'id': 2, 'name': 'Bob'}]\nwith open('records.json', 'w', encoding='utf-8') as file:\n    json.dump(records, file, indent=2)\nprint(json.dumps(records))"
+  },
+  {
+    "id": "py_078",
+    "domain": "data_processing",
+    "code": "import pandas as pd\ndata = {'name': ['Alice', 'Bob', 'Charlie'], 'score': [15, 18, 12]}\ndf = pd.DataFrame(data)\nprint(df.describe())\nprint(df[df['score'] >= 15])"
+  },
+  {
+    "id": "py_079",
+    "domain": "data_processing",
+    "code": "from collections import Counter\nwords = 'python data python security data analysis python'.split()\ncounts = Counter(words)\nfor word, frequency in counts.most_common():\n    print(word, frequency)"
+  },
+  {
+    "id": "py_080",
+    "domain": "data_processing",
+    "code": "import sqlite3\nconnection = sqlite3.connect('library.db')\ncursor = connection.cursor()\ncursor.execute('CREATE TABLE IF NOT EXISTS books (id INTEGER PRIMARY KEY, title TEXT, year INTEGER)')\ncursor.execute('INSERT INTO books (title, year) VALUES (?, ?)', ('Python Programming', 2025))\nconnection.commit()\nfor row in cursor.execute('SELECT title, year FROM books'):\n    print(row)\nconnection.close()"
+  },
+  {
+    "id": "py_081",
+    "domain": "data_processing",
+    "code": "import xml.etree.ElementTree as ET\nroot = ET.Element('students')\nstudent = ET.SubElement(root, 'student', id='1')\nET.SubElement(student, 'name').text = 'Alice'\nET.SubElement(student, 'grade').text = '16'\ntree = ET.ElementTree(root)\ntree.write('students.xml', encoding='utf-8', xml_declaration=True)"
+  },
+  {
+    "id": "py_082",
+    "domain": "data_processing",
+    "code": "import re\ntext = 'Order 1024, Order 2048, Order 4096'\nidentifiers = re.findall(r'\\d+', text)\nvalues = [int(value) for value in identifiers]\nprint(values)\nprint(sum(values))"
+  },
+  {
+    "id": "py_083",
+    "domain": "data_processing",
+    "code": "from datetime import datetime, timedelta\nstart = datetime.now()\nfor day in range(5):\n    current = start + timedelta(days=day)\n    print(current.strftime('%Y-%m-%d'))"
+  },
+  {
+    "id": "py_084",
+    "domain": "data_processing",
+    "code": "import statistics\nmeasurements = [12.5, 13.2, 11.8, 14.1, 12.9]\nmean_value = statistics.mean(measurements)\nmedian_value = statistics.median(measurements)\nprint(mean_value, median_value, statistics.stdev(measurements))"
+  },
+  {
+    "id": "py_085",
+    "domain": "data_processing",
+    "code": "import csv\nfrom collections import defaultdict\nsales = defaultdict(float)\nwith open('sales.csv', newline='', encoding='utf-8') as file:\n    for row in csv.DictReader(file):\n        sales[row['category']] += float(row['amount'])\nprint(dict(sales))"
+  },
+  {
+    "id": "py_086",
+    "domain": "automation",
+    "code": "from pathlib import Path\nfolder = Path('documents')\nfor file in folder.glob('*.txt'):\n    content = file.read_text(encoding='utf-8')\n    print(file.name, len(content.split()))"
+  },
+  {
+    "id": "py_087",
+    "domain": "automation",
+    "code": "import shutil\nfrom pathlib import Path\nsource = Path('images')\ndestination = Path('image_backup')\ndestination.mkdir(exist_ok=True)\nfor file in source.glob('*.png'):\n    shutil.copy2(file, destination / file.name)"
+  },
+  {
+    "id": "py_088",
+    "domain": "automation",
+    "code": "import os\nfrom pathlib import Path\nroot = Path('project')\nfor current, directories, files in os.walk(root):\n    print(current)\n    print('Directories:', directories)\n    print('Files:', files)"
+  },
+  {
+    "id": "py_089",
+    "domain": "automation",
+    "code": "from pathlib import Path\nfolder = Path('reports')\nfolder.mkdir(exist_ok=True)\nreport = folder / 'summary.txt'\nreport.write_text('Monthly application report\\nStatus: completed\\n', encoding='utf-8')\nprint(report.read_text(encoding='utf-8'))"
+  },
+  {
+    "id": "py_090",
+    "domain": "automation",
+    "code": "import zipfile\nfrom pathlib import Path\narchive = Path('backup.zip')\nwith zipfile.ZipFile(archive, 'r') as file:\n    for item in file.namelist():\n        print(item)\n    print('Files:', len(file.namelist()))"
+  },
+  {
+    "id": "py_091",
+    "domain": "web_development",
+    "code": "from flask import Flask, jsonify\napp = Flask(__name__)\n@app.route('/')\ndef home():\n    return jsonify({'message': 'Welcome', 'status': 'success'})\n@app.route('/health')\ndef health():\n    return jsonify({'healthy': True})\nif __name__ == '__main__':\n    app.run(host='127.0.0.1', port=5000)"
+  },
+  {
+    "id": "py_092",
+    "domain": "web_development",
+    "code": "from flask import Flask, request\napp = Flask(__name__)\n@app.route('/calculate', methods=['GET'])\ndef calculate():\n    first = float(request.args.get('a', 0))\n    second = float(request.args.get('b', 0))\n    return {'result': first + second}\nif __name__ == '__main__':\n    app.run(port=5001)"
+  },
+  {
+    "id": "py_093",
+    "domain": "web_development",
+    "code": "from http.server import BaseHTTPRequestHandler, HTTPServer\nimport json\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        body = json.dumps({'status': 'ok'}).encode()\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/json')\n        self.end_headers()\n        self.wfile.write(body)\nserver = HTTPServer(('127.0.0.1', 8080), Handler)\nserver.serve_forever()"
+  },
+  {
+    "id": "py_094",
+    "domain": "web_development",
+    "code": "from flask import Flask, request, jsonify\napp = Flask(__name__)\n@app.route('/profile', methods=['POST'])\ndef profile():\n    data = request.get_json(silent=True) or {}\n    username = data.get('username', 'guest')\n    return jsonify({'username': username, 'active': True})\nif __name__ == '__main__':\n    app.run(port=5002)"
+  },
+  {
+    "id": "py_095",
+    "domain": "web_development",
+    "code": "from urllib.parse import urlparse\naddresses = ['https://example.com/docs', 'http://python.org', 'https://github.com/python/cpython']\nfor address in addresses:\n    parsed = urlparse(address)\n    print(parsed.scheme, parsed.netloc, parsed.path)"
+  },
+  {
+    "id": "py_096",
+    "domain": "system_monitoring",
+    "code": "import psutil\nprint('CPU:', psutil.cpu_percent(interval=1))\nprint('Memory:', psutil.virtual_memory().percent)\nprint('Disk:', psutil.disk_usage('/').percent)"
+  },
+  {
+    "id": "py_097",
+    "domain": "system_monitoring",
+    "code": "import psutil\nfor process in psutil.process_iter(['pid', 'name', 'status']):\n    try:\n        print(process.info)\n    except psutil.Error:\n        continue"
+  },
+  {
+    "id": "py_098",
+    "domain": "system_monitoring",
+    "code": "import psutil\nfor interface, addresses in psutil.net_if_addrs().items():\n    print('Interface:', interface)\n    for address in addresses:\n        print(address.family, address.address)"
+  },
+  {
+    "id": "py_099",
+    "domain": "system_monitoring",
+    "code": "import psutil\nimport time\ninitial = psutil.cpu_times()\ntime.sleep(1)\ncurrent = psutil.cpu_times()\nprint('User CPU time:', current.user - initial.user)\nprint('System CPU time:', current.system - initial.system)"
+  },
+  {
+    "id": "py_100",
+    "domain": "system_monitoring",
+    "code": "import psutil\nimport json\nstats = {'cpu_count': psutil.cpu_count(), 'cpu_usage': psutil.cpu_percent(interval=1), 'memory_total': psutil.virtual_memory().total, 'memory_available': psutil.virtual_memory().available, 'disk_total': psutil.disk_usage('/').total}\nprint(json.dumps(stats, indent=2))"
+  }
+]
