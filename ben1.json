@@ -1,0 +1,502 @@
+[
+{
+"id": "py_001",
+"domain": "networking",
+"code": "import socket\nhost = socket.gethostname()\nip = socket.gethostbyname(host)\nprint(f"{host}: {ip}")"
+},
+{
+"id": "py_002",
+"domain": "networking",
+"code": "import urllib.request\nwith urllib.request.urlopen('[https://example.com](https://example.com)') as response:\n    print(response.status)"
+},
+{
+"id": "py_003",
+"domain": "networking",
+"code": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.settimeout(2.0)\nres = s.connect_ex(('8.8.8.8', 53))\nprint('Open' if res == 0 else 'Closed')\ns.close()"
+},
+{
+"id": "py_004",
+"domain": "networking",
+"code": "from urllib.parse import urlparse, parse_qs\nurl = '[https://api.example.org/v1/items?page=2&limit=50](https://www.google.com/search?q=https://api.example.org/v1/items%3Fpage%3D2%26limit%3D50)'\nparsed = urlparse(url)\nparams = parse_qs(parsed.query)\nprint(parsed.netloc, params['page'][0])"
+},
+{
+"id": "py_005",
+"domain": "networking",
+"code": "import ipaddress\nnet = ipaddress.ip_network('192.168.1.0/29')\nhosts = [str(ip) for ip in net.hosts()]\nprint(hosts)"
+},
+{
+"id": "py_006",
+"domain": "networking",
+"code": "import http.client\nconn = http.client.HTTPSConnection('www.python.org', timeout=5)\nconn.request('HEAD', '/')\nresp = conn.getresponse()\nprint(resp.status, resp.reason)\nconn.close()"
+},
+{
+"id": "py_007",
+"domain": "networking",
+"code": "import socket\ndef resolve_all(domain):\n    info = socket.getaddrinfo(domain, 80, proto=socket.IPPROTO_TCP)\n    return list({item[4][0] for item in info})\nprint(resolve_all('example.com'))"
+},
+{
+"id": "py_008",
+"domain": "networking",
+"code": "import urllib.parse\nbase = '[https://search.example.com/query](https://search.example.com/query)'\nquery = urllib.parse.urlencode({'q': 'python networking', 'lang': 'en'})\nfull_url = f"{base}?{query}"\nprint(full_url)"
+},
+{
+"id": "py_009",
+"domain": "networking",
+"code": "import socket\nserver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nserver.bind(('127.0.0.1', 0))\nport = server.getsockname()[1]\nprint(f'Bound UDP port: {port}')\nserver.close()"
+},
+{
+"id": "py_010",
+"domain": "networking",
+"code": "import ssl\nimport socket\nctx = ssl.create_default_context()\nwith socket.create_connection(('example.com', 443), timeout=5) as sock:\n    with ctx.wrap_socket(sock, server_hostname='example.com') as ssock:\n        print(ssock.version())"
+},
+{
+"id": "py_011",
+"domain": "networking",
+"code": "import ipaddress\ndef check_private(ip_str):\n    try:\n        addr = ipaddress.ip_address(ip_str)\n        return addr.is_private\n    except ValueError:\n        return False\nprint(check_private('10.0.0.5'), check_private('8.8.4.4'))"
+},
+{
+"id": "py_012",
+"domain": "networking",
+"code": "from http.server import BaseHTTPRequestHandler\nclass HealthHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200)\n        self.send_header('Content-Type', 'text/plain')\n        self.end_headers()\n        self.wfile.write(b'OK')"
+},
+{
+"id": "py_013",
+"domain": "networking",
+"code": "import urllib.request\nimport json\nreq = urllib.request.Request('[https://httpbin.org/get](https://httpbin.org/get)', headers={'User-Agent': 'HealthCheck/1.0'})\nwith urllib.request.urlopen(req, timeout=5) as r:\n    data = json.loads(r.read().decode('utf-8'))\n    print(data.get('url'))"
+},
+{
+"id": "py_014",
+"domain": "networking",
+"code": "import socket\nimport struct\ndef ip_to_int(ip_str):\n    packed = socket.inet_aton(ip_str)\n    return struct.unpack('!I', packed)[0]\ndef int_to_ip(num):\n    return socket.inet_ntoa(struct.pack('!I', num))\nval = ip_to_int('192.168.0.1')\nprint(val, int_to_ip(val))"
+},
+{
+"id": "py_015",
+"domain": "networking",
+"code": "import asyncio\nasync def check_port(host, port):\n    try:\n        reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), timeout=2)\n        writer.close()\n        await writer.wait_closed()\n        return port, True\n    except Exception:\n        return port, False\nasync def main():\n    results = await asyncio.gather(check_port('example.com', 80), check_port('example.com', 443))\n    print(results)\nasyncio.run(main())"
+},
+{
+"id": "py_016",
+"domain": "networking",
+"code": "import urllib.request\nimport urllib.error\ndef fetch_status(urls):\n    statuses = {}\n    for u in urls:\n        try:\n            with urllib.request.urlopen(u, timeout=3) as resp:\n                statuses[u] = resp.status\n        except urllib.error.HTTPError as e:\n            statuses[u] = e.code\n        except urllib.error.URLError:\n            statuses[u] = None\n    return statuses\nprint(fetch_status(['[https://example.com](https://example.com)']))"
+},
+{
+"id": "py_017",
+"domain": "networking",
+"code": "import ftplib\ndef list_ftp_dir(host, user, passwd):\n    with ftplib.FTP(host, timeout=5) as ftp:\n        ftp.login(user, passwd)\n        files = ftp.nlst()\n        return files\nif **name** == '**main**':\n    print(callable(list_ftp_dir))"
+},
+{
+"id": "py_018",
+"domain": "networking",
+"code": "import smtplib\nfrom email.message import EmailMessage\ndef build_notification(sender, recipient, body):\n    msg = EmailMessage()\n    msg['Subject'] = 'System Status Report'\n    msg['From'] = sender\n    msg['To'] = recipient\n    msg.set_content(body)\n    return msg\nmessage = build_notification('admin@example.com', 'ops@example.com', 'All services operational.')\nprint(message['Subject'])"
+},
+{
+"id": "py_019",
+"domain": "networking",
+"code": "import socket\nclass EchoClient:\n    def **init**(self, host, port):\n        self.addr = (host, port)\n    def send_and_receive(self, payload):\n        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n            s.settimeout(3)\n            s.connect(self.addr)\n            s.sendall(payload)\n            return s.recv(1024)\nclient = EchoClient('127.0.0.1', 9000)\nprint(client.addr)"
+},
+{
+"id": "py_020",
+"domain": "networking",
+"code": "import ssl\nimport socket\nfrom datetime import datetime\ndef get_cert_expiry(hostname):\n    context = ssl.create_default_context()\n    with socket.create_connection((hostname, 443), timeout=5) as sock:\n        with context.wrap_socket(sock, server_hostname=hostname) as ssock:\n            cert = ssock.getpeercert()\n            not_after = cert['notAfter']\n            expiry = datetime.strptime(not_after, '%b %d %H:%M:%S %Y %Z')\n            return (expiry - datetime.utcnow()).days\nprint(get_cert_expiry('example.com'))"
+},
+{
+"id": "py_021",
+"domain": "networking",
+"code": "import ipaddress\ndef summarize_subnets(cidr_list):\n    nets = [ipaddress.ip_network(c) for c in cidr_list]\n    collapsed = list(ipaddress.collapse_addresses(nets))\n    total_ips = sum(n.num_addresses for n in collapsed)\n    return [str(n) for n in collapsed], total_ips\nprint(summarize_subnets(['10.0.0.0/25', '10.0.0.128/25']))"
+},
+{
+"id": "py_022",
+"domain": "networking",
+"code": "import urllib.request\nimport json\ndef post_json(url, payload):\n    encoded = json.dumps(payload).encode('utf-8')\n    headers = {'Content-Type': 'application/json', 'Accept': 'application/json'}\n    req = urllib.request.Request(url, data=encoded, headers=headers, method='POST')\n    with urllib.request.urlopen(req, timeout=5) as resp:\n        return resp.status, resp.read().decode('utf-8')\nprint(callable(post_json))"
+},
+{
+"id": "py_023",
+"domain": "networking",
+"code": "import socket\nimport select\ndef wait_readable(sockets, timeout=1.0):\n    readable, *, _ = select.select(sockets, [], [], timeout)\n    return readable\ns1 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns1.bind(('127.0.0.1', 0))\nready = wait_readable([s1], 0.1)\nprint(len(ready))\ns1.close()"
+},
+{
+"id": "py_024",
+"domain": "networking",
+"code": "import uuid\ndef get_mac_address():\n    mac_num = uuid.getnode()\n    mac_hex = f'{mac_num:012x}'\n    formatted = ':'.join(mac_hex[i:i+2] for i in range(0, 12, 2))\n    return formatted.upper()\nprint(get_mac_address())"
+},
+{
+"id": "py_025",
+"domain": "networking",
+"code": "from urllib.robotparser import RobotFileParser\ndef can_crawl(base_url, target_path, agent='*'):\n    rp = RobotFileParser()\n    rp.set_url(f'{base_url.rstrip("/")}/robots.txt')\n    rp.read()\n    return rp.can_fetch(agent, target_path)\nprint(can_crawl('[https://www.python.org](https://www.python.org)', '/downloads/'))"
+},
+{
+"id": "py_026",
+"domain": "cryptography",
+"code": "import hashlib\ndata = b'configuration_v1'\ndigest = hashlib.sha256(data).hexdigest()\nprint(digest)"
+},
+{
+"id": "py_027",
+"domain": "cryptography",
+"code": "import secrets\ntoken = secrets.token_urlsafe(32)\nprint(token)"
+},
+{
+"id": "py_028",
+"domain": "cryptography",
+"code": "import hmac\nimport hashlib\nkey = b'shared_secret_key'\nmsg = b'timestamp=1700000000'\nsig = hmac.new(key, msg, hashlib.sha256).hexdigest()\nprint(sig)"
+},
+{
+"id": "py_029",
+"domain": "cryptography",
+"code": "import base64\nraw = b'user:password'\nencoded = base64.b64encode(raw).decode('ascii')\ndecoded = base64.b64decode(encoded)\nprint(encoded, decoded)"
+},
+{
+"id": "py_030",
+"domain": "cryptography",
+"code": "import hashlib\nimport os\nsalt = os.urandom(16)\ndk = hashlib.pbkdf2_hmac('sha256', b'correcthorsebatterystaple', salt, 100000)\nprint(dk.hex())"
+},
+{
+"id": "py_031",
+"domain": "cryptography",
+"code": "import hmac\ndef verify_token(expected, received):\n    return hmac.compare_digest(expected.encode('utf-8'), received.encode('utf-8'))\nprint(verify_token('abc123token', 'abc123token'))"
+},
+{
+"id": "py_032",
+"domain": "cryptography",
+"code": "import secrets\nimport string\nalphabet = string.ascii_letters + string.digits\npassword = ''.join(secrets.choice(alphabet) for _ in range(16))\nprint(password)"
+},
+{
+"id": "py_033",
+"domain": "cryptography",
+"code": "import hashlib\ndef hash_chunks(chunks):\n    hasher = hashlib.blake2b(digest_size=32)\n    for chunk in chunks:\n        hasher.update(chunk)\n    return hasher.hexdigest()\nprint(hash_chunks([b'part1', b'part2']))"
+},
+{
+"id": "py_034",
+"domain": "cryptography",
+"code": "import hashlib\nimport os\ndef hash_password(plain_password):\n    salt = os.urandom(16)\n    derived = hashlib.scrypt(plain_password.encode('utf-8'), salt=salt, n=16384, r=8, p=1)\n    return salt.hex(), derived.hex()\nprint(hash_password('S3cur3P@ss!'))"
+},
+{
+"id": "py_035",
+"domain": "cryptography",
+"code": "import hashlib\ndef file_sha256(filepath):\n    h = hashlib.sha256()\n    with open(filepath, 'rb') as f:\n        for block in iter(lambda: f.read(4096), b''):\n            h.update(block)\n    return h.hexdigest()\nprint(callable(file_sha256))"
+},
+{
+"id": "py_036",
+"domain": "cryptography",
+"code": "import hmac\nimport hashlib\nimport time\ndef sign_request(secret, payload):\n    ts = str(int(time.time()))\n    message = f'{ts}.{payload}'.encode('utf-8')\n    signature = hmac.new(secret.encode('utf-8'), message, hashlib.sha256).hexdigest()\n    return ts, signature\nprint(sign_request('api_key_99', '{"action":"sync"}'))"
+},
+{
+"id": "py_037",
+"domain": "cryptography",
+"code": "import uuid\nimport hashlib\ndef deterministic_uuid(namespace_str, name):\n    ns = uuid.uuid5(uuid.NAMESPACE_DNS, namespace_str)\n    return str(uuid.uuid5(ns, name))\nprint(deterministic_uuid('example.com', 'service-worker-1'))"
+},
+{
+"id": "py_038",
+"domain": "cryptography",
+"code": "import base64\nimport json\ndef encode_payload(data_dict):\n    raw_json = json.dumps(data_dict, separators=(',', ':')).encode('utf-8')\n    return base64.urlsafe_b64encode(raw_json).rstrip(b'=').decode('ascii')\ndef decode_payload(b64_str):\n    padded = b64_str + '=' * (-len(b64_str) % 4)\n    return json.loads(base64.urlsafe_b64decode(padded).decode('utf-8'))\ntok = encode_payload({'sub': '1042', 'role': 'viewer'})\nprint(tok, decode_payload(tok))"
+},
+{
+"id": "py_039",
+"domain": "cryptography",
+"code": "import secrets\ndef generate_otp(digits=6):\n    upper = 10  digits\n    code = secrets.randbelow(upper)\n    return f'{code:0{digits}d}'\nprint(generate_otp(6))"
+},
+{
+"id": "py_040",
+"domain": "cryptography",
+"code": "import hashlib\nclass MerkleNode:\n    def **init**(self, left, right=None):\n        self.left = left\n        self.right = right or left\n        combined = (self.left + self.right).encode('utf-8')\n        self.hash = hashlib.sha256(combined).hexdigest()\nh1 = hashlib.sha256(b'tx1').hexdigest()\nh2 = hashlib.sha256(b'tx2').hexdigest()\nroot = MerkleNode(h1, h2)\nprint(root.hash)"
+},
+{
+"id": "py_041",
+"domain": "cryptography",
+"code": "import hashlib\nimport os\ndef verify_scrypt(password, salt_hex, key_hex):\n    salt = bytes.fromhex(salt_hex)\n    expected = bytes.fromhex(key_hex)\n    actual = hashlib.scrypt(password.encode('utf-8'), salt=salt, n=16384, r=8, p=1)\n    return actual == expected\ns = os.urandom(16)\nk = hashlib.scrypt(b'pass123', salt=s, n=16384, r=8, p=1)\nprint(verify_scrypt('pass123', s.hex(), k.hex()))"
+},
+{
+"id": "py_042",
+"domain": "cryptography",
+"code": "import zlib\nimport hashlib\ndef verify_archive_integrity(blob, expected_crc, expected_sha256):\n    actual_crc = zlib.crc32(blob) & 0xffffffff\n    actual_sha = hashlib.sha256(blob).hexdigest()\n    return actual_crc == expected_crc and actual_sha == expected_sha256\nsample = b'archive_contents'\nprint(verify_archive_integrity(sample, zlib.crc32(sample), hashlib.sha256(sample).hexdigest()))"
+},
+{
+"id": "py_043",
+"domain": "cryptography",
+"code": "import secrets\nimport hashlib\ndef create_api_key(prefix='sk_live'):\n    raw_secret = secrets.token_hex(24)\n    full_key = f'{prefix}*{raw_secret}'\n    key_hash = hashlib.sha256(full_key.encode('utf-8')).hexdigest()\n    return full_key, key_hash\nkey, stored_hash = create_api_key()\nprint(key[:12], len(stored_hash))"
+},
+{
+"id": "py_044",
+"domain": "cryptography",
+"code": "import hmac\nimport hashlib\ndef hkdf_extract_and_expand(salt, ikm, info, length=32):\n    prk = hmac.new(salt, ikm, hashlib.sha256).digest()\n    okm = b''\n    previous = b''\n    counter = 1\n    while len(okm) < length:\n        previous = hmac.new(prk, previous + info + bytes([counter]), hashlib.sha256).digest()\n        okm += previous\n        counter += 1\n    return okm[:length]\nderived = hkdf_extract_and_expand(b'salt123', b'input_key', b'session_enc')\nprint(derived.hex())"
+},
+{
+"id": "py_045",
+"domain": "cryptography",
+"code": "from cryptography.fernet import Fernet\ndef encrypt_and_decrypt_note(text):\n    key = Fernet.generate_key()\n    cipher = Fernet(key)\n    token = cipher.encrypt(text.encode('utf-8'))\n    plain = cipher.decrypt(token).decode('utf-8')\n    return plain\nprint(encrypt_and_decrypt_note('Quarterly backup verified'))"
+},
+{
+"id": "py_046",
+"domain": "cryptography",
+"code": "import hashlib\nimport json\ndef canonical_hash(record):\n    serialized = json.dumps(record, sort_keys=True, separators=(',', ':'))\n    return hashlib.sha512(serialized.encode('utf-8')).hexdigest()\nprint(canonical_hash({'b': 2, 'a': 1}) == canonical_hash({'a': 1, 'b': 2}))"
+},
+{
+"id": "py_047",
+"domain": "cryptography",
+"code": "import secrets\ndef generate_recovery_codes(count=5):\n    codes = []\n    for _ in range(count):\n        part1 = secrets.token_hex(2).upper()\n        part2 = secrets.token_hex(2).upper()\n        codes.append(f'{part1}-{part2}')\n    return codes\nprint(generate_recovery_codes())"
+},
+{
+"id": "py_048",
+"domain": "cryptography",
+"code": "import hashlib\nclass ContentAddressableStore:\n    def **init**(self):\n        self._store = {}\n    def put(self, content_bytes):\n        digest = hashlib.sha256(content_bytes).hexdigest()\n        self._store[digest] = content_bytes\n        return digest\n    def get(self, digest):\n        return self._store.get(digest)\ncas = ContentAddressableStore()\nh = cas.put(b'hello world')\nprint(h[:16], cas.get(h))"
+},
+{
+"id": "py_049",
+"domain": "cryptography",
+"code": "import hmac\nimport hashlib\ndef verify_webhook(secret_bytes, body_bytes, header_sig):\n    if not header_sig.startswith('sha256='):\n        return False\n    expected = 'sha256=' + hmac.new(secret_bytes, body_bytes, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, header_sig)\nbody = b'{"event":"push"}'\nsig = 'sha256=' + hmac.new(b'sec', body, hashlib.sha256).hexdigest()\nprint(verify_webhook(b'sec', body, sig))"
+},
+{
+"id": "py_050",
+"domain": "cryptography",
+"code": "import hashlib\ndef check_manifest(entries, manifest_map):\n    mismatches = []\n    for name, data in entries.items():\n        digest = hashlib.sha256(data).hexdigest()\n        if manifest_map.get(name) != digest:\n            mismatches.append(name)\n    return mismatches\nfiles = {'a.txt': b'alpha', 'b.txt': b'beta'}\nmanifest = {'a.txt': hashlib.sha256(b'alpha').hexdigest(), 'b.txt': 'wrong'}\nprint(check_manifest(files, manifest))"
+},
+{
+"id": "py_051",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\nhtml = 'WelcomeIntro'\nsoup = BeautifulSoup(html, 'html.parser')\nprint(soup.find('h1').text)"
+},
+{
+"id": "py_052",
+"domain": "web_scraping",
+"code": "import re\nhtml = '<a href="[suspicious link removed]">Link 1'\nlinks = re.findall(r'href="(https?://[^"]+)"', html)\nprint(links)"
+},
+{
+"id": "py_053",
+"domain": "web_scraping",
+"code": "from html.parser import HTMLParser\nclass TitleParser(HTMLParser):\n    def handle_data(self, data):\n        if data.strip():\n            print(data.strip())\nTitleParser().feed('Hello World')"
+},
+{
+"id": "py_054",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\nhtml = '<li class="item">Apple<li class="item">Banana'\nsoup = BeautifulSoup(html, 'html.parser')\nitems = [li.get_text(strip=True) for li in soup.select('li.item')]\nprint(items)"
+},
+{
+"id": "py_055",
+"domain": "web_scraping",
+"code": "from urllib.parse import urljoin\nbase = '[https://blog.example.com/2026/05/](https://www.google.com/search?q=https://blog.example.com/2026/05/)'\nrel_links = ['post-1.html', '../about.html', '/contact']\nabsolute = [urljoin(base, link) for link in rel_links]\nprint(absolute)"
+},
+{
+"id": "py_056",
+"domain": "web_scraping",
+"code": "import xml.etree.ElementTree as ET\nxml_data = 'News 1News 2'\nroot = ET.fromstring(xml_data)\ntitles = [elem.text for elem in root.findall('.//item/title')]\nprint(titles)"
+},
+{
+"id": "py_057",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\nhtml = 'NamePriceBook$12'\nsoup = BeautifulSoup(html, 'html.parser')\nrows = [[cell.text for cell in tr.find_all(['th', 'td'])] for tr in soup.find_all('tr')]\nprint(rows)"
+},
+{
+"id": "py_058",
+"domain": "web_scraping",
+"code": "import json\nfrom bs4 import BeautifulSoup\nhtml = '<script type="application/ld+json">{"@type":"Article","headline":"Python Tips"}'\nsoup = BeautifulSoup(html, 'html.parser')\nscript = soup.find('script', type='application/ld+json')\ndata = json.loads(script.string)\nprint(data['headline'])"
+},
+{
+"id": "py_059",
+"domain": "web_scraping",
+"code": "import requests\nfrom bs4 import BeautifulSoup\ndef get_page_title(url):\n    headers = {'User-Agent': 'ResearchBot/1.0 (+[https://example.org/bot](https://example.org/bot))'}\n    resp = requests.get(url, headers=headers, timeout=5)\n    resp.raise_for_status()\n    soup = BeautifulSoup(resp.text, 'html.parser')\n    return soup.title.string.strip() if soup.title else ''\nprint(callable(get_page_title))"
+},
+{
+"id": "py_060",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\ndef extract_meta_tags(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    meta = {}\n    for tag in soup.find_all('meta'):\n        name = tag.get('name') or tag.get('property')\n        if name and tag.get('content'):\n            meta[name] = tag['content']\n    return meta\nsample = '<meta name="description" content="Docs"><meta property="og:title" content="Home">'\nprint(extract_meta_tags(sample))"
+},
+{
+"id": "py_061",
+"domain": "web_scraping",
+"code": "import time\nimport requests\ndef polite_fetch(urls, delay=1.0):\n    results = []\n    session = requests.Session()\n    session.headers.update({'User-Agent': 'AcademicScraper/1.0'})\n    for url in urls:\n        resp = session.get(url, timeout=5)\n        results.append((url, resp.status_code))\n        time.sleep(delay)\n    return results\nprint(callable(polite_fetch))"
+},
+{
+"id": "py_062",
+"domain": "web_scraping",
+"code": "import xml.etree.ElementTree as ET\ndef parse_sitemap(xml_text):\n    root = ET.fromstring(xml_text)\n    ns = {'sm': '[suspicious link removed]'}\n    urls = [loc.text for loc in root.findall('.//sm:url/sm:loc', ns)]\n    return urls\nsitemap = '<urlset xmlns="[suspicious link removed]">[https://example.com/a](https://example.com/a)'\nprint(parse_sitemap(sitemap))"
+},
+{
+"id": "py_063",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\nfrom urllib.parse import urljoin, urlparse\ndef extract_internal_links(html, base_url):\n    soup = BeautifulSoup(html, 'html.parser')\n    base_domain = urlparse(base_url).netloc\n    internal = set()\n    for a in soup.find_all('a', href=True):\n        full = urljoin(base_url, a['href'])\n        if urlparse(full).netloc == base_domain:\n            internal.add(full)\n    return sorted(internal)\nprint(extract_internal_links('<a href="/docs">Docs<a href="[https://other.com](https://other.com)">Out', '[https://example.com](https://example.com)'))"
+},
+{
+"id": "py_064",
+"domain": "web_scraping",
+"code": "import html\nimport re\ndef clean_html_snippet(raw_html):\n    without_tags = re.sub(r'<[^>]+>', ' ', raw_html)\n    unescaped = html.unescape(without_tags)\n    normalized = re.sub(r'\s+', ' ', unescaped).strip()\n    return normalized\nprint(clean_html_snippet('Price: $19.99 & free shipping'))"
+},
+{
+"id": "py_065",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\nclass ProductCardParser:\n    def **init**(self, html):\n        self.soup = BeautifulSoup(html, 'html.parser')\n    def parse_all(self):\n        products = []\n        for card in self.soup.select('div.product'):\n            title = card.select_one('.title').get_text(strip=True)\n            price = float(card.select_one('.price').get_text(strip=True).lstrip('$'))\n            products.append({'title': title, 'price': price})\n        return products\nsample = '<div class="product"><span class="title">Mug<span class="price">$9.50'\nprint(ProductCardParser(sample).parse_all())"
+},
+{
+"id": "py_066",
+"domain": "web_scraping",
+"code": "import csv\nimport io\nfrom bs4 import BeautifulSoup\ndef table_to_csv(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    buf = io.StringIO()\n    writer = csv.writer(buf)\n    for tr in soup.find_all('tr'):\n        cols = [td.get_text(strip=True) for td in tr.find_all(['th', 'td'])]\n        writer.writerow(cols)\n    return buf.getvalue()\nprint(table_to_csv('IDVal1A'))"
+},
+{
+"id": "py_067",
+"domain": "web_scraping",
+"code": "import requests\nfrom requests.adapters import HTTPAdapter\nfrom urllib3.util.retry import Retry\ndef create_resilient_session():\n    session = requests.Session()\n    retry = Retry(total=3, backoff_factor=0.5, status_forcelist=[429, 500, 502, 503, 504])\n    adapter = HTTPAdapter(max_retries=retry)\n    session.mount('http://', adapter)\n    session.mount('https://', adapter)\n    return session\ns = create_resilient_session()\nprint(type(s).**name**)"
+},
+{
+"id": "py_068",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\ndef extract_headings_outline(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    outline = []\n    for tag in soup.find_all(['h1', 'h2', 'h3']):\n        level = int(tag.name[1])\n        outline.append((level, tag.get_text(strip=True)))\n    return outline\ndoc = 'GuideSetupInstall'\nprint(extract_headings_outline(doc))"
+},
+{
+"id": "py_069",
+"domain": "web_scraping",
+"code": "import re\nfrom urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit\ndef normalize_url(url):\n    parts = urlsplit(url)\n    clean_query = urlencode(sorted(parse_qsl(parts.query)))\n    clean_path = re.sub(r'/+', '/', parts.path)\n    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), clean_path, clean_query, ''))\nprint(normalize_url('HTTPS://Example.COM//items?b=2&a=1#top'))"
+},
+{
+"id": "py_070",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\ndef extract_articles(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    articles = []\n    for art in soup.find_all('article'):\n        header = art.find('h2')\n        time_tag = art.find('time')\n        summary = art.find('p')\n        articles.append({\n            'title': header.get_text(strip=True) if header else None,\n            'date': time_tag.get('datetime') if time_tag else None,\n            'summary': summary.get_text(strip=True) if summary else ''\n        })\n    return articles\nsample = 'Release<time datetime="2026-01-10">Jan 10Notes'\nprint(extract_articles(sample))"
+},
+{
+"id": "py_071",
+"domain": "web_scraping",
+"code": "from html.parser import HTMLParser\nclass ImageExtractor(HTMLParser):\n    def **init**(self):\n        super().**init**()\n        self.images = []\n    def handle_starttag(self, tag, attrs):\n        if tag == 'img':\n            attr_dict = dict(attrs)\n            if 'src' in attr_dict:\n                self.images.append({'src': attr_dict['src'], 'alt': attr_dict.get('alt', '')})\nparser = ImageExtractor()\nparser.feed('<img src="logo.png" alt="Brand Logo"><img src="banner.jpg">')\nprint(parser.images)"
+},
+{
+"id": "py_072",
+"domain": "web_scraping",
+"code": "import requests\ndef fetch_paginated_api(base_url, max_pages=3):\n    collected = []\n    for page in range(1, max_pages + 1):\n        resp = requests.get(base_url, params={'page': page}, timeout=5)\n        resp.raise_for_status()\n        payload = resp.json()\n        items = payload.get('items', [])\n        if not items:\n            break\n        collected.extend(items)\n    return collected\nprint(callable(fetch_paginated_api))"
+},
+{
+"id": "py_073",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\ndef find_next_page_url(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    rel_next = soup.find('a', rel='next')\n    if rel_next and rel_next.get('href'):\n        return rel_next['href']\n    for link in soup.find_all('a', href=True):\n        if 'next' in link.get_text(strip=True).lower():\n            return link['href']\n    return None\nprint(find_next_page_url('<a href="?p=2" rel="next">Next'))"
+},
+{
+"id": "py_074",
+"domain": "web_scraping",
+"code": "import json\nfrom bs4 import BeautifulSoup\ndef scrape_definition_list(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    specs = {}\n    for dl in soup.find_all('dl'):\n        terms = dl.find_all('dt')\n        descs = dl.find_all('dd')\n        for dt, dd in zip(terms, descs):\n            specs[dt.get_text(strip=True)] = dd.get_text(strip=True)\n    return json.dumps(specs)\nprint(scrape_definition_list('CPU8 CoresRAM16 GB'))"
+},
+{
+"id": "py_075",
+"domain": "web_scraping",
+"code": "from bs4 import BeautifulSoup\ndef strip_unwanted_elements(html):\n    soup = BeautifulSoup(html, 'html.parser')\n    for element in soup(['script', 'style', 'nav', 'footer', 'aside']):\n        element.decompose()\n    lines = [line.strip() for line in soup.get_text().splitlines()]\n    return '\n'.join(line for line in lines if line)\nraw = 'MenuMain contentvar x=1;'\nprint(strip_unwanted_elements(raw))"
+},
+{
+"id": "py_076",
+"domain": "operating_systems",
+"code": "import os\nprint(os.name)\nprint(os.getcwd())\nprint(os.cpu_count())"
+},
+{
+"id": "py_077",
+"domain": "operating_systems",
+"code": "import platform\nprint(platform.system(), platform.release())\nprint(platform.machine())"
+},
+{
+"id": "py_078",
+"domain": "operating_systems",
+"code": "import shutil\ntotal, used, free = shutil.disk_usage('.')\nprint(f'Free: {free // (10243)} GB')"
+},
+{
+"id": "py_079",
+"domain": "operating_systems",
+"code": "from pathlib import Path\np = Path('.')\npy_files = [f.name for f in p.glob('*.py')]\nprint(py_files)"
+},
+{
+"id": "py_080",
+"domain": "operating_systems",
+"code": "import os\nenv_path = os.environ.get('PATH', '')\nentries = env_path.split(os.pathsep)\nprint(len(entries))"
+},
+{
+"id": "py_081",
+"domain": "operating_systems",
+"code": "import subprocess\nres = subprocess.run(['python3', '--version'], capture_output=True, text=True)\nprint(res.stdout.strip() or res.stderr.strip())"
+},
+{
+"id": "py_082",
+"domain": "operating_systems",
+"code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as tmpdir:\n    temp_file = Path(tmpdir) / 'sample.txt'\n    temp_file.write_text('temporary data', encoding='utf-8')\n    print(temp_file.read_text(encoding='utf-8'))"
+},
+{
+"id": "py_083",
+"domain": "operating_systems",
+"code": "import os\nimport time\nstat_info = os.stat('.')\nmod_time = time.ctime(stat_info.st_mtime)\nprint(f'Mode: {oct(stat_info.st_mode)}, Modified: {mod_time}')"
+},
+{
+"id": "py_084",
+"domain": "operating_systems",
+"code": "import signal\nimport time\nrunning = True\ndef handle_sigint(signum, frame):\n    global running\n    running = False\nsignal.signal(signal.SIGINT, handle_sigint)\nprint('Signal handler registered')"
+},
+{
+"id": "py_085",
+"domain": "operating_systems",
+"code": "from pathlib import Path\ndef directory_size(root_path):\n    total = 0\n    for entry in Path(root_path).rglob('*'):\n        if entry.is_file() and not entry.is_symlink():\n            total += entry.stat().st_size\n    return total\nprint(directory_size('.'))"
+},
+{
+"id": "py_086",
+"domain": "operating_systems",
+"code": "import os\nimport stat\ndef is_world_writable(filepath):\n    st = os.stat(filepath)\n    return bool(st.st_mode & stat.S_IWOTH)\nprint(is_world_writable('.'))"
+},
+{
+"id": "py_087",
+"domain": "operating_systems",
+"code": "import multiprocessing\ndef square(x):\n    return x * x\nif **name** == '**main**':\n    with multiprocessing.Pool(processes=2) as pool:\n        results = pool.map(square, [1, 2, 3, 4])\n    print(results)"
+},
+{
+"id": "py_088",
+"domain": "operating_systems",
+"code": "import os\nimport shutil\ndef safe_backup(src, dst_dir):\n    os.makedirs(dst_dir, exist_ok=True)\n    filename = os.path.basename(src)\n    destination = os.path.join(dst_dir, filename)\n    shutil.copy2(src, destination)\n    return destination\nprint(callable(safe_backup))"
+},
+{
+"id": "py_089",
+"domain": "operating_systems",
+"code": "import os\ndef find_broken_symlinks(base_dir):\n    broken = []\n    for root, dirs, files in os.walk(base_dir):\n        for name in dirs + files:\n            full = os.path.join(root, name)\n            if os.path.islink(full) and not os.path.exists(full):\n                broken.append(full)\n    return broken\nprint(find_broken_symlinks('.'))"
+},
+{
+"id": "py_090",
+"domain": "operating_systems",
+"code": "import sys\nimport platform\ndef system_report():\n    return {\n        'python_version': sys.version.split()[0],\n        'executable': sys.executable,\n        'os': platform.system(),\n        'arch': platform.architecture()[0],\n        'byteorder': sys.byteorder\n    }\nprint(system_report())"
+},
+{
+"id": "py_091",
+"domain": "operating_systems",
+"code": "import os\nimport tempfile\ndef atomic_write(target_path, content):\n    directory = os.path.dirname(os.path.abspath(target_path))\n    fd, tmp_path = tempfile.mkstemp(dir=directory)\n    try:\n        with os.fdopen(fd, 'w', encoding='utf-8') as f:\n            f.write(content)\n        os.replace(tmp_path, target_path)\n    except Exception:\n        if os.path.exists(tmp_path):\n            os.remove(tmp_path)\n        raise\nprint(callable(atomic_write))"
+},
+{
+"id": "py_092",
+"domain": "operating_systems",
+"code": "import time\nimport os\ndef clean_old_logs(log_dir, max_age_days=30):\n    cutoff = time.time() - (max_age_days * 86400)\n    removed = []\n    for entry in os.scandir(log_dir):\n        if entry.is_file() and entry.name.endswith('.log'):\n            if entry.stat().st_mtime < cutoff:\n                os.remove(entry.path)\n                removed.append(entry.name)\n    return removed\nprint(callable(clean_old_logs))"
+},
+{
+"id": "py_093",
+"domain": "operating_systems",
+"code": "import shutil\ndef check_required_tools(tools):\n    availability = {}\n    for tool in tools:\n        path = shutil.which(tool)\n        availability[tool] = path if path else 'MISSING'\n    return availability\nprint(check_required_tools(['python3', 'git', 'tar']))"
+},
+{
+"id": "py_094",
+"domain": "operating_systems",
+"code": "import os\nfrom collections import Counter\ndef count_extensions(folder):\n    counts = Counter()\n    for _, _, files in os.walk(folder):\n        for f in files:\n            _, ext = os.path.splitext(f)\n            counts[ext.lower() or '<no_ext>'] += 1\n    return dict(counts)\nprint(count_extensions('.'))"
+},
+{
+"id": "py_095",
+"domain": "operating_systems",
+"code": "import subprocess\ndef run_with_timeout(cmd, timeout_sec=5):\n    try:\n        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, check=True)\n        return {'ok': True, 'stdout': proc.stdout}\n    except subprocess.TimeoutExpired:\n        return {'ok': False, 'error': 'timeout'}\n    except subprocess.CalledProcessError as exc:\n        return {'ok': False, 'error': exc.returncode}\nprint(run_with_timeout(['echo', 'hello']))"
+},
+{
+"id": "py_096",
+"domain": "operating_systems",
+"code": "import threading\nimport queue\ndef worker(q, results):\n    while True:\n        item = q.get()\n        if item is None:\n            break\n        results.append(item.upper())\n        q.task_done()\nq = queue.Queue()\nout = []\nt = threading.Thread(target=worker, args=(q, out))\nt.start()\nfor word in ['alpha', 'beta']:\n    q.put(word)\nq.put(None)\nt.join()\nprint(out)"
+},
+{
+"id": "py_097",
+"domain": "operating_systems",
+"code": "import os\nclass PidLock:\n    def **init**(self, lock_path):\n        self.lock_path = lock_path\n    def **enter**(self):\n        fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\n        os.write(fd, str(os.getpid()).encode('ascii'))\n        os.close(fd)\n        return self\n    def **exit**(self, exc_type, exc_val, exc_tb):\n        if os.path.exists(self.lock_path):\n            os.unlink(self.lock_path)\nprint(callable(PidLock))"
+},
+{
+"id": "py_098",
+"domain": "operating_systems",
+"code": "import zipfile\nimport os\ndef archive_directory(source_dir, zip_path):\n    with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:\n        for root, _, files in os.walk(source_dir):\n            for file in files:\n                full_path = os.path.join(root, file)\n                rel_path = os.path.relpath(full_path, source_dir)\n                zf.write(full_path, rel_path)\nprint(callable(archive_directory))"
+},
+{
+"id": "py_099",
+"domain": "operating_systems",
+"code": "import os\nimport time\ndef tail_lines(filepath, num_lines=10):\n    with open(filepath, 'rb') as f:\n        f.seek(0, os.SEEK_END)\n        size = f.tell()\n        block = min(size, 4096)\n        f.seek(-block, os.SEEK_END)\n        lines = f.read().decode('utf-8', errors='replace').splitlines()\n        return lines[-num_lines:]\nprint(callable(tail_lines))"
+},
+{
+"id": "py_100",
+"domain": "operating_systems",
+"code": "import os\nimport time\ndef get_uptime_seconds():\n    if os.path.exists('/proc/uptime'):\n        with open('/proc/uptime', 'r', encoding='utf-8') as f:\n            return float(f.readline().split()[0])\n    return time.monotonic()\nprint(round(get_uptime_seconds(), 2))"
+}
+]
